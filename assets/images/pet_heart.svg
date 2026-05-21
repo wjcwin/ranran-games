@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Heart shape base with thick borders -->
+  <path d="M50,85 C50,85 15,60 15,38 C15,22 28,15 40,25 C45,29 50,35 50,35 C50,35 55,29 60,25 C72,15 85,22 85,38 C85,60 50,85 50,85 Z" fill="#E8AEFF" stroke="#C387DE" stroke-width="3" stroke-linejoin="round" />
+  
+  <!-- Droopy puppy ears -->
+  <path d="M19,30 C10,32 10,48 18,44" fill="#C387DE" stroke="#A76EC1" stroke-width="1.5" />
+  <path d="M81,30 C90,32 90,48 82,44" fill="#C387DE" stroke="#A76EC1" stroke-width="1.5" />
+  
+  <!-- Cheeks Blush -->
+  <circle cx="36" cy="48" r="4.5" fill="#FF8A8A" opacity="0.6" />
+  <circle cx="64" cy="48" r="4.5" fill="#FF8A8A" opacity="0.6" />
+  
+  <!-- Glossy eyes -->
+  <circle cx="40" cy="41" r="2.5" fill="#3A283B" />
+  <circle cx="39" cy="39.5" r="0.9" fill="#FFF" />
+  <circle cx="60" cy="41" r="2.5" fill="#3A283B" />
+  <circle cx="59" cy="39.5" r="0.9" fill="#FFF" />
+  
+  <!-- Puppy nose & cute mouth -->
+  <ellipse cx="50" cy="44" rx="2.5" ry="1.5" fill="#3A283B" />
+  <path d="M47,48 C49,50 50,50 50,48 C50,50 51,50 53,48" stroke="#3A283B" stroke-width="1.5" fill="none" stroke-linecap="round" />
+</svg>

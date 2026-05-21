@@ -1,0 +1,11 @@
+node_modules/
+tests/
+specs/
+coverage/
+.git/
+.antigravitycli/
+.gemini/
+.eslintrc.json
+.prettierrc
+.eslintignore
+.prettierignore

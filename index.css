@@ -1,0 +1,528 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Outfit:wght@400;600&display=swap');
+
+:root {
+  --pastel-pink: #FFC6FF;
+  --pastel-blue: #BDB2FF;
+  --pastel-lavender: #E8AEFF;
+  --pastel-mint: #CAFFBF;
+  --pastel-yellow: #FFF275;
+  --pastel-cream: #FFFDF9;
+  
+  --dark-text: #4A343F;
+  --soft-shadow: 0 8px 32px rgba(232, 174, 255, 0.2);
+  --glass-bg: rgba(255, 253, 249, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  
+  --font-kids: 'Fredoka', 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: var(--font-kids);
+  background: linear-gradient(135deg, #FFF0F5 0%, #E8F0FE 50%, #E8FADB 100%);
+  color: var(--dark-text);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: url('assets/images/magic_wand.svg') 2 2, auto;
+}
+
+/* App Wrapper Container */
+#app-container {
+  width: 100%;
+  max-width: 1024px;
+  height: 100vh;
+  max-height: 768px;
+  aspect-ratio: 4/3;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 4px solid var(--glass-border);
+  border-radius: 36px;
+  box-shadow: var(--soft-shadow);
+  overflow: hidden;
+}
+
+/* Header Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--dark-text);
+  text-shadow: 2px 2px 0px var(--pastel-pink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.star-logo {
+  font-size: 32px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Right Side Controls */
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.stars-counter {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 24px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  border: 2.5px solid var(--pastel-yellow);
+  box-shadow: 0 4px 12px rgba(255, 242, 117, 0.3);
+}
+
+.stars-counter span.star-icon {
+  font-size: 26px;
+  color: #FFAA00;
+  text-shadow: 0 0 8px #FFF275;
+  animation: spinStar 4s linear infinite;
+}
+
+.icon-btn {
+  background: #FFF;
+  border: 2.5px solid #E6D5EC;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: url('assets/images/magic_wand.svg') 2 2, auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.icon-btn:hover {
+  transform: scale(1.15) rotate(8deg);
+  border-color: var(--pastel-lavender);
+  box-shadow: 0 6px 16px rgba(232, 174, 255, 0.4);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Page Area */
+main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 1. LOBBY PAGE */
+#lobby-page {
+  justify-content: flex-start;
+  padding-top: 40px;
+}
+
+#lobby-page h1 {
+  font-size: 46px;
+  margin-bottom: 50px;
+  color: var(--dark-text);
+  text-shadow: 3px 3px 0 var(--pastel-pink), -2px -2px 0 var(--pastel-mint);
+  animation: heartbeat 2.5s ease-in-out infinite;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  width: 90%;
+  max-width: 900px;
+}
+
+.game-card {
+  background: #FFF;
+  border: 4px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 30px 20px;
+  cursor: url('assets/images/magic_wand.svg') 2 2, auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(74, 52, 63, 0.05);
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.game-card:nth-child(1) { border-color: var(--pastel-pink); }
+.game-card:nth-child(2) { border-color: var(--pastel-yellow); }
+.game-card:nth-child(3) { border-color: var(--pastel-mint); }
+.game-card:nth-child(4) { border-color: var(--pastel-blue); }
+
+.game-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 16px 36px rgba(74, 52, 63, 0.12);
+}
+
+.game-card .card-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.game-card:hover .card-icon {
+  transform: scale(1.2) rotate(6deg);
+}
+
+.game-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--dark-text);
+}
+
+.game-card p {
+  font-size: 13px;
+  color: #7B6871;
+  line-height: 1.4;
+}
+
+/* 2. PLAYING PAGE */
+#game-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3. SHAPE MATCHING (DOM RENDERED) */
+.matching-board {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.matching-slot {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px dashed #D2C4D1;
+  background: rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.matching-slot::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: currentColor;
+  opacity: 0.15;
+  border-radius: 50%;
+}
+
+.matching-slot.matched {
+  border-style: solid;
+  border-color: var(--pastel-mint);
+  background: rgba(202, 255, 191, 0.2);
+  animation: popScale 0.4s ease;
+}
+
+.matching-item {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  cursor: grab;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  z-index: 5;
+  transition: transform 0.15s ease;
+}
+
+.matching-item:active {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.1);
+  z-index: 100;
+}
+
+.matching-item.snapped {
+  cursor: default;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.matching-item img {
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+}
+
+/* 4. CANVAS INTERFACES (PAINTING & JIGSAW) */
+.game-canvas-wrapper {
+  position: relative;
+  width: 800px;
+  height: 520px;
+  background: #FFF;
+  border-radius: 24px;
+  border: 4px solid var(--pastel-lavender);
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.03);
+  overflow: hidden;
+}
+
+.game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Paint Palette inside wrapper */
+.paint-palette {
+  display: flex;
+  gap: 15px;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 10px 20px;
+  border-radius: 24px;
+  border: 2px solid var(--glass-border);
+  box-shadow: var(--soft-shadow);
+}
+
+.palette-color {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #FFF;
+  cursor: url('assets/images/magic_wand.svg') 2 2, auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.palette-color.active {
+  transform: scale(1.25) translateY(-6px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  border-color: var(--dark-text);
+}
+
+/* 5. COUNTING GAME (DOM RENDERED) */
+.counting-board {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.counting-bubble {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #5B6871;
+  cursor: url('assets/images/magic_wand.svg') 2 2, auto;
+  transform: translate(-50%, -50%);
+  animation: wobble 4s ease-in-out infinite;
+}
+
+/* Success Modal Overlay */
+.success-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(74, 52, 63, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1000;
+}
+
+.success-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.success-content {
+  background: #FFF;
+  border-radius: 36px;
+  border: 5px solid var(--pastel-yellow);
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.7);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+}
+
+.success-modal.show .success-content {
+  transform: scale(1);
+}
+
+.success-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+.success-content h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+  color: var(--dark-text);
+}
+
+.success-content p {
+  font-size: 18px;
+  color: #7B6871;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--pastel-yellow) 0%, #FFE052 100%);
+  border: 3px solid var(--dark-text);
+  padding: 14px 40px;
+  border-radius: 24px;
+  font-family: var(--font-kids);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dark-text);
+  cursor: url('assets/images/magic_wand.svg') 2 2, auto;
+  box-shadow: 0 6px 0 var(--dark-text);
+  transition: all 0.15s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--dark-text);
+}
+
+.primary-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--dark-text);
+}
+
+/* Blinking magic hand cue for inactive support */
+.magic-hand-cue {
+  position: absolute;
+  pointer-events: none;
+  font-size: 40px;
+  animation: handBlink 1.5s infinite;
+  z-index: 1000;
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes spinStar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.02); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  33% { transform: translate(-50%, -50%) rotate(-3deg) scale(1.03); }
+  66% { transform: translate(-50%, -50%) rotate(3deg) scale(0.97); }
+}
+
+@keyframes popScale {
+  0% { transform: translate(-50%, -50%) scale(0.8); }
+  50% { transform: translate(-50%, -50%) scale(1.2); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes handBlink {
+  0%, 100% { opacity: 0; transform: scale(0.9) translate(10px, 10px); }
+  50% { opacity: 0.8; transform: scale(1.1) translate(0, 0); }
+}

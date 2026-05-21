@@ -1,0 +1,232 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RanranGamesConfigSchema",
+  "type": "OBJECT",
+  "required": [
+    "global",
+    "matchingGame",
+    "paintingGame",
+    "jigsawGame",
+    "countingGame"
+  ],
+  "properties": {
+    "global": {
+      "type": "OBJECT",
+      "required": [
+        "appName",
+        "customCursor",
+        "themeColors",
+        "bgmUrls"
+      ],
+      "properties": {
+        "appName": { "type": "STRING" },
+        "customCursor": {
+          "type": "OBJECT",
+          "required": [
+            "url",
+            "offsetX",
+            "offsetY"
+          ],
+          "properties": {
+            "url": { "type": "STRING" },
+            "offsetX": { "type": "INTEGER" },
+            "offsetY": { "type": "INTEGER" }
+          }
+        },
+        "themeColors": {
+          "type": "OBJECT",
+          "required": [
+            "pastelPink",
+            "pastelBlue",
+            "pastelLavender",
+            "pastelMint"
+          ],
+          "properties": {
+            "pastelPink": { "type": "STRING", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "pastelBlue": { "type": "STRING", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "pastelLavender": { "type": "STRING", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "pastelMint": { "type": "STRING", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          }
+        },
+        "bgmUrls": {
+          "type": "ARRAY",
+          "items": { "type": "STRING" }
+        }
+      }
+    },
+    "matchingGame": {
+      "type": "OBJECT",
+      "required": [
+        "snapRadius",
+        "levels"
+      ],
+      "properties": {
+        "snapRadius": { "type": "INTEGER", "minimum": 10, "maximum": 200 },
+        "levels": {
+          "type": "ARRAY",
+          "items": {
+            "type": "OBJECT",
+            "required": [
+              "levelId",
+              "items",
+              "slots"
+            ],
+            "properties": {
+              "levelId": { "type": "INTEGER" },
+              "items": {
+                "type": "ARRAY",
+                "items": {
+                  "type": "OBJECT",
+                  "required": [
+                    "id",
+                    "shape",
+                    "imageUrl",
+                    "initialX",
+                    "initialY"
+                  ],
+                  "properties": {
+                    "id": { "type": "STRING" },
+                    "shape": { "type": "STRING", "enum": [ "circle", "star", "heart", "square", "triangle" ] },
+                    "imageUrl": { "type": "STRING" },
+                    "initialX": { "type": "NUMBER" },
+                    "initialY": { "type": "NUMBER" }
+                  }
+                }
+              },
+              "slots": {
+                "type": "ARRAY",
+                "items": {
+                  "type": "OBJECT",
+                  "required": [
+                    "id",
+                    "shape",
+                    "targetX",
+                    "targetY"
+                  ],
+                  "properties": {
+                    "id": { "type": "STRING" },
+                    "shape": { "type": "STRING", "enum": [ "circle", "star", "heart", "square", "triangle" ] },
+                    "targetX": { "type": "NUMBER" },
+                    "targetY": { "type": "NUMBER" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "paintingGame": {
+      "type": "OBJECT",
+      "required": [
+        "palette",
+        "illustrations"
+      ],
+      "properties": {
+        "palette": {
+          "type": "ARRAY",
+          "items": { "type": "STRING", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        },
+        "illustrations": {
+          "type": "ARRAY",
+          "items": {
+            "type": "OBJECT",
+            "required": [
+              "id",
+              "title",
+              "svgPath",
+              "regions"
+            ],
+            "properties": {
+              "id": { "type": "STRING" },
+              "title": { "type": "STRING" },
+              "svgPath": { "type": "STRING" },
+              "regions": {
+                "type": "ARRAY",
+                "items": {
+                  "type": "OBJECT",
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "properties": {
+                    "id": { "type": "STRING" },
+                    "name": { "type": "STRING" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "jigsawGame": {
+      "type": "OBJECT",
+      "required": [
+        "snapTolerance",
+        "levels"
+      ],
+      "properties": {
+        "snapTolerance": { "type": "INTEGER", "minimum": 5, "maximum": 100 },
+        "levels": {
+          "type": "ARRAY",
+          "items": {
+            "type": "OBJECT",
+            "required": [
+              "levelId",
+              "bgImageUrl",
+              "pieces"
+            ],
+            "properties": {
+              "levelId": { "type": "INTEGER" },
+              "bgImageUrl": { "type": "STRING" },
+              "pieces": {
+                "type": "ARRAY",
+                "items": {
+                  "type": "OBJECT",
+                  "required": [
+                    "id",
+                    "clipPath",
+                    "initialX",
+                    "initialY",
+                    "correctX",
+                    "correctY"
+                  ],
+                  "properties": {
+                    "id": { "type": "STRING" },
+                    "clipPath": { "type": "STRING" },
+                    "initialX": { "type": "NUMBER" },
+                    "initialY": { "type": "NUMBER" },
+                    "correctX": { "type": "NUMBER" },
+                    "correctY": { "type": "NUMBER" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "countingGame": {
+      "type": "OBJECT",
+      "required": [
+        "bubbleCount",
+        "floatSpeedRange",
+        "bubbleColors"
+      ],
+      "properties": {
+        "bubbleCount": { "type": "INTEGER", "minimum": 1, "maximum": 10 },
+        "floatSpeedRange": {
+          "type": "ARRAY",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "NUMBER" }
+        },
+        "bubbleColors": {
+          "type": "ARRAY",
+          "items": { "type": "STRING", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        }
+      }
+    }
+  }
+}
