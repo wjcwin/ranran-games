@@ -1,0 +1,16 @@
+# Agent & IDE Configurations
+.antigravitycli/
+.gemini/
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+
+# Node.js
+node_modules/
+dist/
+build/
+*.log
