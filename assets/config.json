@@ -1,0 +1,165 @@
+{
+  "global": {
+    "appName": "梦幻童话仙境",
+    "customCursor": {
+      "url": "assets/images/magic_wand.svg",
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    "themeColors": {
+      "pastelPink": "#FFC6FF",
+      "pastelBlue": "#BDB2FF",
+      "pastelLavender": "#E8AEFF",
+      "pastelMint": "#CAFFBF"
+    },
+    "bgmUrls": [
+      "assets/audio/bgm_sweet.mp3"
+    ]
+  },
+  "matchingGame": {
+    "snapRadius": 80,
+    "levels": [
+      {
+        "levelId": 1,
+        "items": [
+          {
+            "id": "matching_item_circle",
+            "shape": "circle",
+            "imageUrl": "assets/images/pet_circle.svg",
+            "initialX": 150,
+            "initialY": 650
+          },
+          {
+            "id": "matching_item_star",
+            "shape": "star",
+            "imageUrl": "assets/images/pet_star.svg",
+            "initialX": 450,
+            "initialY": 650
+          },
+          {
+            "id": "matching_item_heart",
+            "shape": "heart",
+            "imageUrl": "assets/images/pet_heart.svg",
+            "initialX": 750,
+            "initialY": 650
+          }
+        ],
+        "slots": [
+          {
+            "id": "matching_slot_circle",
+            "shape": "circle",
+            "targetX": 150,
+            "targetY": 250
+          },
+          {
+            "id": "matching_slot_star",
+            "shape": "star",
+            "targetX": 450,
+            "targetY": 250
+          },
+          {
+            "id": "matching_slot_heart",
+            "shape": "heart",
+            "targetX": 750,
+            "targetY": 250
+          }
+        ]
+      }
+    ]
+  },
+  "paintingGame": {
+    "palette": [
+      "#FFADAD",
+      "#FFD6A5",
+      "#FDFFB6",
+      "#CAFFBF",
+      "#9BF6FF",
+      "#BDB2FF",
+      "#FFC6FF"
+    ],
+    "illustrations": [
+      {
+        "id": "unicorn",
+        "title": "小独角兽",
+        "svgPath": "assets/images/unicorn.svg",
+        "regions": [
+          {
+            "id": "horn",
+            "name": "独角"
+          },
+          {
+            "id": "body",
+            "name": "身体"
+          },
+          {
+            "id": "wing",
+            "name": "翅膀"
+          },
+          {
+            "id": "hair",
+            "name": "头发"
+          },
+          {
+            "id": "tail",
+            "name": "尾巴"
+          },
+          {
+            "id": "ground",
+            "name": "魔法草地"
+          }
+        ]
+      }
+    ]
+  },
+  "jigsawGame": {
+    "snapTolerance": 30,
+    "levels": [
+      {
+        "levelId": 1,
+        "bgImageUrl": "assets/images/forest_bg.svg",
+        "pieces": [
+          {
+            "id": "jigsaw_piece_1",
+            "clipPath": "M 0 0 L 100 0 L 100 100 L 0 100 Z",
+            "initialX": 150,
+            "initialY": 650,
+            "correctX": 150,
+            "correctY": 200
+          },
+          {
+            "id": "jigsaw_piece_2",
+            "clipPath": "M 100 0 L 200 0 L 200 100 L 100 100 Z",
+            "initialX": 450,
+            "initialY": 650,
+            "correctX": 250,
+            "correctY": 200
+          },
+          {
+            "id": "jigsaw_piece_3",
+            "clipPath": "M 200 0 L 300 0 L 300 100 L 200 100 Z",
+            "initialX": 750,
+            "initialY": 650,
+            "correctX": 350,
+            "correctY": 200
+          }
+        ]
+      }
+    ]
+  },
+  "countingGame": {
+    "bubbleCount": 5,
+    "floatSpeedRange": [
+      0.8,
+      1.8
+    ],
+    "bubbleColors": [
+      "#FFADAD",
+      "#FFD6A5",
+      "#FDFFB6",
+      "#CAFFBF",
+      "#9BF6FF",
+      "#BDB2FF",
+      "#FFC6FF"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "梦幻童话仙境",
+  "short_name": "童话仙境",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#FFC6FF",
+  "theme_color": "#FFC6FF",
+  "icons": [
+    {
+      "src": "assets/images/magic_wand.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "ranran-games",
+  "version": "1.0.0",
+  "description": "A collection of elegant, stress-free educational mini-games for toddler girls aged 3.5 - 4.",
+  "main": "main.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "setupFiles": [
+      "<rootDir>/tests/test-setup.js"
+    ]
+  },
+  "keywords": [
+    "toddler",
+    "games",
+    "pastel",
+    "educational",
+    "pwa"
+  ],
+  "author": "Antigravity",
+  "license": "ISC"
+}

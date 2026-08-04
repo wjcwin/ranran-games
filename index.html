@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>梦幻童话仙境 - 益智小游戏乐园</title>
+  <meta name="description" content="专为 3.5 - 4 岁幼童设计的一款纯净、零压力的马卡龙梦幻启蒙乐园。包含了萌宠配对、独角兽填涂、插图大拼图和闪耀数星星泡泡等精彩小游戏！">
+  <link rel="stylesheet" href="index.css">
+  <link rel="manifest" href="assets/manifest.json">
+  <meta name="theme-color" content="#FFC6FF">
+  
+  <!-- Add standard iOS web app support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="童话仙境">
+</head>
+<body>
+
+  <div id="app-container">
+    
+    <!-- Navbar Header -->
+    <header>
+      <div class="brand">
+        <span class="star-logo">✨</span>
+        <span>梦幻童话仙境</span>
+      </div>
+      
+      <div class="controls-right">
+        <!-- Persistent Stars Counter -->
+        <div class="stars-counter">
+          <span class="star-icon">⭐</span>
+          <span id="star-count-display">0</span>
+        </div>
+        
+        <!-- Mute/Volume Toggle -->
+        <button id="mute-btn" class="icon-btn" aria-label="静音开关" title="开启/关闭声音">🔊</button>
+        
+        <!-- Home Button (Visible only when in active game) -->
+        <button id="home-btn" class="icon-btn" style="display: none;" aria-label="返回主页" title="返回主大厅">🏠</button>
+      </div>
+    </header>
+
+    <!-- Main Playground Container -->
+    <main>
+      
+      <!-- PAGE 1: LOBBY -->
+      <section id="lobby-page" class="page active">
+        <h1>选择一个魔法游戏开始吧！</h1>
+        
+        <div class="game-grid">
+          <!-- Game 1: Shape Match -->
+          <div class="game-card" id="card-matching">
+            <span class="card-icon">🐰</span>
+            <h2>萌宠形状配对</h2>
+            <p>拖动可爱的几何萌宠小兔，放入相同形状的糖果卡槽里！</p>
+          </div>
+          
+          <!-- Game 2: Painting Unicorn -->
+          <div class="game-card" id="card-painting">
+            <span class="card-icon">🦄</span>
+            <h2>小独角兽涂色</h2>
+            <p>涂抹缤纷的马卡龙奶油色，给沉睡的独角兽穿上梦幻新衣！</p>
+          </div>
+          
+          <!-- Game 3: Jigsaw Puzzle -->
+          <div class="game-card" id="card-jigsaw">
+            <span class="card-icon">🌲</span>
+            <h2>童话森林拼图</h2>
+            <p>轻轻拖动 3 块简单的奇妙插图碎片，拼出一幅美丽森林画卷！</p>
+          </div>
+          
+          <!-- Game 4: Bubble Count -->
+          <div class="game-card" id="card-counting">
+            <span class="card-icon">🫧</span>
+            <h2>亮闪闪数气泡</h2>
+            <p>点击天空中漂浮的彩色星星气泡，听着琴音，一起快乐地数数！</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: ACTIVE GAME PLAYING -->
+      <section id="game-page" class="page">
+        <!-- Renderers will inject dynamic containers here -->
+        <div id="game-container"></div>
+      </section>
+
+      <!-- Full-screen Success Modal Overlay -->
+      <div id="success-modal" class="success-modal">
+        <div class="success-content">
+          <div class="success-icon">⭐</div>
+          <h2>太棒啦！你成功了！</h2>
+          <p>获得了一颗闪亮的魔法星星！</p>
+          <button id="modal-continue-btn" class="primary-btn">继续玩其他游戏 💖</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Global scripts loading -->
+  <script src="core/GameCore.js"></script>
+  <script src="core/MatchingGame.js"></script>
+  <script src="core/PaintingGame.js"></script>
+  <script src="core/JigsawGame.js"></script>
+  <script src="core/CountingGame.js"></script>
+  
+  <script src="ui/Renderer.js"></script>
+  <script src="ui/DOMRenderer.js"></script>
+  <script src="ui/CanvasRenderer.js"></script>
+  <script src="ui/AudioSynthesizer.js"></script>
+  
+  <script src="main.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('PWA Service Worker registered successfully:', reg.scope))
+          .catch(err => console.warn('PWA Service Worker registration failed:', err));
+      });
+    }
+  </script>
+
+</body>
+</html>
