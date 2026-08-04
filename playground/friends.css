@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+
+:root {
+  --friends-pink: #FFB3CF;
+  --friends-blue: #9BD3F7;
+  --friends-yellow: #FFD54F;
+  --friends-mint: #A8E6B0;
+  --friends-lavender: #C9A8F2;
+  --friends-ink: #4A343F;
+  --friends-soft: #8A6F7C;
+  --friends-card: rgba(255, 255, 255, 0.9);
+  --friends-shadow: 0 10px 34px rgba(120, 90, 140, 0.16);
+  --font-kids: 'Fredoka', 'YouYuan', '幼圆', 'STXihei', '华文细黑', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: var(--font-kids);
+  background: linear-gradient(160deg, #D6F0FF 0%, #FFE9F3 55%, #FFF6E8 100%);
+  color: var(--friends-ink);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="%23FFB3CF" fill-opacity="0.75" stroke="white" stroke-width="3"/><circle cx="18" cy="18" r="5" fill="white"/></svg>') 18 18, auto;
+}
+
+#app-container {
+  width: 100%;
+  max-width: 1024px;
+  height: 100vh;
+  max-height: 768px;
+  aspect-ratio: 4/3;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 179, 207, 0.35);
+  border-radius: 36px;
+  box-shadow: 0 18px 70px rgba(120, 90, 140, 0.18);
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 36px;
+  z-index: 10;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 600;
+  color: #C4458A;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 2px 2px 0 #FFD9EA;
+}
+
+.star-logo {
+  font-size: 30px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stars-counter {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 9px 22px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #E6A200;
+  border: 2px solid var(--friends-yellow);
+  box-shadow: 0 4px 12px rgba(255, 213, 79, 0.3);
+}
+
+.star-icon {
+  font-size: 24px;
+  animation: spinStar 4s linear infinite;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 179, 207, 0.6);
+  border-radius: 18px;
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(120, 90, 140, 0.12);
+  transition: transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.08);
+}
+
+main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#lobby-page h1 {
+  font-size: 30px;
+  color: #7B4A5C;
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  width: 88%;
+  max-width: 760px;
+}
+
+.game-card {
+  background: var(--friends-card);
+  border: 3px solid rgba(255, 179, 207, 0.55);
+  border-radius: 28px;
+  padding: 24px 22px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--friends-shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 44px rgba(255, 143, 196, 0.3);
+}
+
+.card-icon {
+  font-size: 52px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.game-card h2 {
+  font-size: 23px;
+  color: #C4458A;
+  margin-bottom: 8px;
+}
+
+.game-card p {
+  font-size: 15px;
+  color: var(--friends-soft);
+  line-height: 1.5;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.friends-canvas-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.friends-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 12px 44px rgba(120, 90, 140, 0.18);
+  background: #FFF;
+}
+
+.success-modal {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(74, 52, 63, 0.35);
+  backdrop-filter: blur(6px);
+  z-index: 30;
+}
+
+.success-modal.show {
+  display: flex;
+}
+
+.success-content {
+  background: #FFFDF6;
+  border: 4px solid var(--friends-yellow);
+  border-radius: 32px;
+  padding: 36px 48px;
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(120, 90, 140, 0.35);
+  animation: popIn 0.4s ease;
+}
+
+.success-icon {
+  font-size: 64px;
+  animation: spinStar 3s linear infinite;
+  margin-bottom: 8px;
+}
+
+.success-content h2 {
+  font-size: 30px;
+  color: #C4458A;
+  margin-bottom: 8px;
+}
+
+.success-content p {
+  font-size: 18px;
+  color: var(--friends-soft);
+  margin-bottom: 22px;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #FFB3CF, #FF8FC4);
+  color: #FFF;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 34px;
+  font-size: 20px;
+  font-family: var(--font-kids);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(255, 143, 196, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.primary-btn:hover {
+  transform: scale(1.06);
+}
+
+.floating-emoji {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.65;
+  animation: float 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.magic-hand-cue {
+  position: fixed;
+  font-size: 42px;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(120, 90, 140, 0.35));
+  animation: handWave 1s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes spinStar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes handWave {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(10deg) scale(1.1); }
+}

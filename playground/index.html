@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>汪汪公主乐园 - 宝贝的梦幻伙伴游戏</title>
+  <meta name="description" content="专为小女孩设计的零压力欢乐小游戏合集：汪汪弹皮球、跳跳猪跳泥坑、狗狗小公主舞会、恐龙宝宝的一天。仅家庭自用。">
+  <link rel="stylesheet" href="friends.css">
+  <link rel="manifest" href="assets/manifest.json">
+  <meta name="theme-color" content="#BFE9FF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="汪汪公主乐园">
+</head>
+<body>
+
+  <div id="app-container">
+    <header>
+      <div class="brand">
+        <span class="star-logo">🐾</span>
+        <span>汪汪公主乐园</span>
+      </div>
+
+      <div class="controls-right">
+        <div class="stars-counter">
+          <span class="star-icon">⭐</span>
+          <span id="star-count-display">0</span>
+        </div>
+        <button id="mute-btn" class="icon-btn" aria-label="静音开关" title="开启/关闭声音">🔊</button>
+        <button id="home-btn" class="icon-btn" style="display: none;" aria-label="返回主页" title="返回主大厅">🏠</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="lobby-page" class="page active">
+        <span class="floating-emoji" style="left:6%; top:14%; animation-delay:0s;">⚽</span>
+        <span class="floating-emoji" style="left:88%; top:12%; animation-delay:1.2s;">💦</span>
+        <span class="floating-emoji" style="left:18%; top:74%; animation-delay:2.2s;">👑</span>
+        <span class="floating-emoji" style="left:80%; top:78%; animation-delay:0.6s;">🦕</span>
+        <span class="floating-emoji" style="left:52%; top:8%; animation-delay:1.8s;">🎀</span>
+        <span class="floating-emoji" style="left:38%; top:86%; animation-delay:3s;">🌟</span>
+
+        <h1>今天想和谁一起玩呀？</h1>
+
+        <div class="game-grid">
+          <div class="game-card" id="card-ball">
+            <span class="card-icon">🐶⚽</span>
+            <h2>汪汪弹皮球</h2>
+            <p>点一下，让小狗把大皮球弹得高高的！</p>
+          </div>
+
+          <div class="game-card" id="card-puddle">
+            <span class="card-icon">🐷💦</span>
+            <h2>跳跳猪跳泥坑</h2>
+            <p>跟着节拍跳进彩色泥坑，溅起漂亮水花！</p>
+          </div>
+
+          <div class="game-card" id="card-princess">
+            <span class="card-icon">🐶👑</span>
+            <h2>狗狗小公主舞会</h2>
+            <p>给小公主打扮漂亮，一起去参加舞会！</p>
+          </div>
+
+          <div class="game-card" id="card-dino">
+            <span class="card-icon">🦕🍓</span>
+            <h2>恐龙宝宝的一天</h2>
+            <p>喂草莓、拍皮球、跳舞、哄它睡觉！</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="game-page" class="page">
+        <div id="game-container"></div>
+      </section>
+
+      <div id="success-modal" class="success-modal">
+        <div class="success-content">
+          <div class="success-icon">⭐</div>
+          <h2>太棒啦！你成功了！</h2>
+          <p>获得了一颗闪亮的小星星！</p>
+          <button id="modal-continue-btn" class="primary-btn">继续玩其他游戏 💖</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="core/GameCore.js"></script>
+  <script src="core/BallBounceGame.js"></script>
+  <script src="core/PuddleJumpGame.js"></script>
+  <script src="core/PrincessBallGame.js"></script>
+  <script src="core/DinoDayGame.js"></script>
+
+  <script src="ui/AudioSynthesizer.js"></script>
+  <script src="ui/FriendsRenderer.js"></script>
+
+  <script src="main.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('汪汪公主乐园 PWA registered:', reg.scope))
+          .catch(err => console.warn('PWA registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

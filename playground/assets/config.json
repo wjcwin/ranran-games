@@ -1,0 +1,114 @@
+{
+  "global": {
+    "appName": "汪汪公主乐园",
+    "canvasWidth": 800,
+    "canvasHeight": 520,
+    "themeColors": {
+      "skyTop": "#BFE9FF",
+      "skyBottom": "#FFF3E2",
+      "grass": "#B9E6A7",
+      "grassDark": "#9AD48C",
+      "ink": "#4A343F",
+      "inkSoft": "#8A6F7C"
+    },
+    "characters": {
+      "puppy": {
+        "fur": "#E9A77F",
+        "furLight": "#F6CBA5",
+        "ear": "#C67C4F",
+        "collar": "#FF5E8E",
+        "badge": "#FFD54F"
+      },
+      "pig": {
+        "skin": "#F8BBD0",
+        "skinLight": "#FDE1EC",
+        "snout": "#F48FB1"
+      },
+      "dino": {
+        "skin": "#A9E4A0",
+        "skinLight": "#CDEFC3",
+        "belly": "#F4FBE8",
+        "spike": "#7CC56F"
+      },
+      "princess": {
+        "fur": "#F7D3B0",
+        "furLight": "#FBE2C7",
+        "collar": "#FF8FC4"
+      }
+    },
+    "starJar": {
+      "x": 720,
+      "y": 52,
+      "radius": 34
+    }
+  },
+  "ballBounceGame": {
+    "starTarget": 8,
+    "gravity": 1.1,
+    "launchVelocity": 24,
+    "extraVelocityPerStar": 0.9,
+    "autoBounceDamping": 0.58,
+    "minAutoBounceVelocity": 1.2,
+    "groundY": 460,
+    "ballXRange": [70, 730],
+    "ballStart": {
+      "x": 400,
+      "y": 460
+    },
+    "hint": "点一下，让皮球弹起来！"
+  },
+  "puddleJumpGame": {
+    "starTarget": 5,
+    "jumpHeight": 90,
+    "jumpSpeed": 0.12,
+    "glowSpeed": 0.045,
+    "pigStart": {
+      "x": 100,
+      "y": 460
+    },
+    "puddles": [
+      { "id": "p1", "x": 135, "y": 405, "radius": 52, "color": "#8ED1F7" },
+      { "id": "p2", "x": 275, "y": 420, "radius": 46, "color": "#F7C0D6" },
+      { "id": "p3", "x": 420, "y": 400, "radius": 55, "color": "#C9A8F2" },
+      { "id": "p4", "x": 570, "y": 420, "radius": 46, "color": "#F9D98C" },
+      { "id": "p5", "x": 700, "y": 405, "radius": 52, "color": "#A8E6B0" }
+    ],
+    "sequence": ["p1", "p3", "p5", "p2", "p4"],
+    "hint": "跟着节拍，跳进发光的泥坑！"
+  },
+  "princessBallGame": {
+    "danceTarget": 5,
+    "friends": ["puppy", "pig", "dino"],
+    "outfitOptions": {
+      "dress": [
+        { "id": "pink", "name": "草莓裙", "color": "#FF9EC4" },
+        { "id": "blue", "name": "天空裙", "color": "#9BD3F7" },
+        { "id": "mint", "name": "薄荷裙", "color": "#A8E6B0" }
+      ],
+      "crown": [
+        { "id": "tiara", "name": "小皇冠", "color": "#FFD54F" },
+        { "id": "bow", "name": "蝴蝶结", "color": "#FF8FC4" },
+        { "id": "flower", "name": "小花环", "color": "#F7A8C4" }
+      ],
+      "shoes": [
+        { "id": "pink", "name": "草莓鞋", "color": "#FF8FC4" },
+        { "id": "gold", "name": "金闪鞋", "color": "#FFD54F" }
+      ],
+      "wand": [
+        { "id": "star", "name": "星星棒", "color": "#FFD54F" },
+        { "id": "heart", "name": "爱心棒", "color": "#FF8FC4" }
+      ]
+    },
+    "hintDressing": "给小公主选漂亮的衣服吧！",
+    "hintDance": "点一点，让小公主转圈跳舞！"
+  },
+  "dinoDayGame": {
+    "activities": [
+      { "id": "feed", "name": "喂草莓", "target": 3, "hint": "点草莓，喂给恐龙宝宝" },
+      { "id": "play", "name": "拍皮球", "target": 3, "hint": "点皮球，和宝宝一起玩" },
+      { "id": "dance", "name": "跳舞", "target": 3, "hint": "点音符，一起跳舞" },
+      { "id": "sleep", "name": "睡觉", "target": 1, "hint": "点一点，哄宝宝睡觉" }
+    ],
+    "hint": "和恐龙宝宝玩一天吧！"
+  }
+}
